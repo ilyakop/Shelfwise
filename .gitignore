@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+.env.local
+
+# SQLite dev database — recreated by `pnpm seed`
+apps/api/prisma/dev.db
+apps/api/prisma/dev.db-journal
+
+# Keep .env (dev-only, no real secrets) but never commit local overrides
+.env.*.local

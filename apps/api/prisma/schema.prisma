@@ -1,0 +1,33 @@
+// Modeled on a Postgres-shaped schema but run against SQLite so the sample
+// needs zero external infra (`pnpm install && pnpm dev` and nothing else).
+// Swapping the datasource back to Postgres would be a one-line change plus
+// a migration reset — nothing in the application layer depends on SQLite.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Book {
+  id            String   @id @default(cuid())
+  title         String
+  author        String
+  // SQLite has no native array/enum type. Stored as a comma-separated list
+  // and split back into string[] at the repository boundary so nothing
+  // above BooksRepository has to know about the storage format.
+  genres        String
+  publishedYear Int
+  rating        Float
+  pageCount     Int
+  coverColor    String
+  inStock       Boolean  @default(true)
+  isFavorite    Boolean  @default(false)
+  description   String
+  createdAt     DateTime @default(now())
+
+  @@index([publishedYear])
+  @@index([rating])
+}
